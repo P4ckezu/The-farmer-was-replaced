@@ -1,0 +1,30 @@
+clear()
+
+ready = 0
+
+while True:
+	for i in range(get_world_size()):
+		for j in range(get_world_size()):
+			
+			if get_entity_type() == Entities.Dead_Pumpkin:
+				harvest()
+				plant(Entities.Pumpkin)
+				ready = 0
+		
+			elif ready == get_world_size() * get_world_size():
+				harvest()
+				ready = 0
+		
+			elif get_entity_type() == None:
+				plant(Entities.Pumpkin)
+				
+			elif get_ground_type() == Grounds.Grassland:
+				till()
+				plant(Entities.Pumpkin)
+			
+			elif can_harvest() and get_entity_type() == Entities.Pumpkin:
+				ready += 1
+		
+			move(North)
+		move(East)
+		
