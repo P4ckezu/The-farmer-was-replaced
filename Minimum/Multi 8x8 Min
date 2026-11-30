@@ -1,0 +1,43 @@
+clear()
+
+#For a stylish start
+do_a_flip()
+
+while True:
+	for i in range(get_world_size()):
+		for j in range(get_world_size()):
+		
+			if get_pos_x() <= 1:
+				harvest()
+		
+			elif get_pos_x() > 1 and get_pos_x() < 4:
+				harvest()
+				if (get_pos_x() + get_pos_y()) % 2 == 0:
+					plant(Entities.Tree)
+				else:
+					plant(Entities.Bush)
+			
+			elif get_pos_x() > 3 and get_pos_x() < 6:
+				harvest()
+				if get_ground_type() == Grounds.Grassland:
+					harvest()
+					till()
+					plant(Entities.Carrot)
+				else:
+					plant(Entities.Carrot)
+		
+			elif get_pos_x() > 5:
+				harvest()
+				if get_entity_type() == Entities.Dead_Pumpkin:
+					harvest()
+					plant(Entities.Pumpkin)
+					
+				elif get_entity_type() == None:
+					plant(Entities.Pumpkin)
+					
+				elif get_ground_type() == Grounds.Grassland:
+					till()
+					plant(Entities.Pumpkin)
+		
+			move(North)
+		move(East)
