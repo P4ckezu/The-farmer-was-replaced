@@ -1,0 +1,20 @@
+clear()
+
+def is_even(n):
+	return n % 2 == 0
+
+while True:
+	for i in range(get_world_size()):
+		for j in range(get_world_size()):
+			position = get_pos_x() + get_pos_y()
+			
+		if can_harvest():
+			harvest()	
+			
+		if is_even(position):
+			plant(Entities.Tree)
+		else:
+			plant(Entities.Bush)
+			
+		move(North)
+	move(East)
